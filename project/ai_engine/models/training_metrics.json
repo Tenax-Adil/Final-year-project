@@ -1,0 +1,20 @@
+{
+  "dataset_total_samples": 82105,
+  "smishing_samples": 25178,
+  "legitimate_samples": 56927,
+  "test_samples": 12316,
+  "test_accuracy": 96.55,
+  "precision": 95.99,
+  "recall": 92.61,
+  "f1_score": 94.27,
+  "model_size_kb": 126.22,
+  "per_sample_latency_ms": 0.028,
+  "confusion_matrix": {
+    "true_negatives": 8393,
+    "false_positives": 146,
+    "false_negatives": 279,
+    "true_positives": 3498
+  },
+  "training_time_seconds": 25.89,
+  "timestamp": "2026-10-03 01:37:59"
+}

@@ -1,0 +1,5 @@
+graph LR
+    S1["Stage 1: Ingestion<br/>Priority 999 Android<br/>BroadcastReceiver"] --> S2["Stage 2: Validation<br/>TRAI Header Whitelist<br/>vs Personal SIMs"]
+    S2 --> S3["Stage 3: Parsing<br/>Deterministic Regex<br/>Amount, Bank, UPI<br/>(&lt; 0.5 ms)"]
+    S3 --> S4["Stage 4: Threat Scoring<br/>Additive Multi-Factor Engine<br/>Regex + URL + LiteRT<br/>(&lt; 1.0 ms)"]
+    S4 --> S5["Stage 5: Autonomous Action<br/>Encrypted SQLite Ledger OR<br/>Quarantine Security Vault"]

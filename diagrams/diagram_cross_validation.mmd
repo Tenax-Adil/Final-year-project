@@ -1,0 +1,7 @@
+graph TD
+    MSG["Incoming Threat SMS:<br/>'₹2,450 electricity bill unpaid!<br/>Power cut tonight at 9:30 PM. Pay: bit.ly/mseb-bill'"] --> EXT["Deterministic Entity Extractor:<br/>Service: Electricity | Claimed Due: ₹2,450"]
+    EXT --> QRY["Query Local Encrypted SQLite Ledger:<br/>'SELECT * FROM expenses WHERE category='Utilities'<br/>AND timestamp &gt;= start_of_month'"]
+    QRY --> FOUND{"Ledger Match Found?"}
+
+    FOUND -->|YES: Bill already settled on 12th| SCAM["ALERT: Impersonation Scam Detected!<br/>• User already paid utility bill this month<br/>• Additive Threat Score = 0.95 (High Critical)<br/>• Notification Suppressed &amp; Quarantined"]
+    FOUND -->|NO: Bill genuinely pending| VERIFY["Standard URL Heuristic &amp; LiteRT Analysis<br/>• Verify official MSEB payment portal domain"]

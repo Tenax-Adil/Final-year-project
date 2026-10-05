@@ -1,0 +1,16 @@
+graph TD
+    SMS["Incoming SMS Notification<br/>(Telephony.SMS_RECEIVED)"] --> LST["Android Native BroadcastReceiver<br/>(Priority 999 Listener)"]
+    LST --> TRAI{"TRAI 6-Char Header<br/>Whitelist Matcher"}
+
+    TRAI -->|Verified Bank Header<br/>e.g., VK-HDFCBK| REG["Deterministic Regex Parser<br/>(Execution &lt; 0.5 ms)"]
+    REG --> LEDGER[("Local Encrypted Ledger<br/>(SQLite + SQLCipher 256-bit)")]
+    LEDGER --> UI["Flutter Presentation UI<br/>(Spending Donut &amp; Budgets)"]
+
+    TRAI -->|10-Digit SIM / Unknown Header| URL["Structural URL Heuristic Engine<br/>(Abusive TLD, Raw IP, Shorteners)"]
+    URL --> NLP["Google LiteRT On-Device AI<br/>(INT8 Quantized NN: 67.62 KB)"]
+    NLP --> SCORE{"Composite Risk Score<br/>&gt;= 0.70 Threshold?"}
+
+    SCORE -->|YES: Threat Detected| VAULT["Local Notification Suppression<br/>+ Quarantine Security Vault"]
+    SCORE -->|NO: Safe Promo| INBOX["Standard User Inbox"]
+
+    LEDGER -.->|Contextual Ledger Cross-Validation| SCORE
