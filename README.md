@@ -5,7 +5,7 @@
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20On--Device%20(Air--Gapped)-success.svg)](#privacy-architecture)
 [![Institution](https://img.shields.io/badge/Institution-Zeal%20College%20of%20Engineering%20%26%20Research-navy.svg)](#academic-metadata)
 [![Academic Year](https://img.shields.io/badge/Academic%20Year-2026--2027-orange.svg)](#academic-metadata)
-[![Review Milestone](https://img.shields.io/badge/Milestone-Project%20Review%20II%20Approved-brightgreen.svg)](#project-milestones)
+
 
 ---
 
